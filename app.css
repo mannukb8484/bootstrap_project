@@ -1,0 +1,114 @@
+body {
+    background-color: #f5d9f5;
+    font-family: "nunito" sans-serif;
+}
+
+/* 
+.navbar-brand{
+    color: #ea1c2c;
+}
+OUR (ID, Class, Element) SPECIFITY:
+.navbar-brand : 0,0,1
+.navbar-dark .navbar-brand : 0,0,2
+
+NOT WORKING COZ:
+BOOTSTRAP COMPETITIOR IS:
+
+.navbar-dark .navbar-brand {
+  color: rgba(255,255,255,.5);
+}
+
+ */
+
+/* NOW OUR SPECIFITY: 1 0 1, SO WE WIN */
+#mainnavbar .navbar-brand {
+    color: #ea1c2c;
+    font-size: 1.5rem;
+    /*see original is larger */
+    font-weight: 100;
+    /*see original is thinner*/
+}
+
+#mainnavbar {
+    /* color: #ea1c2c; color of other links than brand not red */
+    font-size: 1.5rem;
+    /*see original is larger */
+    font-weight: 100;
+    /*see original is thinner*/
+}
+
+/* links are not fully white but transparent white and 
+if hover then become white now make them fully white*/
+#mainnavbar .nav-link {
+    color: white;
+}
+
+/* now add the "upon-hover" color to links */
+/* When you inspect an element, 
+:hover won’t stay active just 
+by moving your mouse because DevTools takes focus. 
+In the Styles panel, click :hov
+*/
+#mainnavbar .nav-link:hover {
+    color: #ea1c2c;
+}
+
+/*NAV BAR IS DONE...
+DOUBT:  
+BUT WHY SECTION BELOW IT IS OVERLAPPING??
+What position: fixed does,
+Removes the navbar from the normal document flow.
+So the section below it moves up as if 
+the navbar doesn’t exist → overlap happens.
+*/
+
+#heading_group span {
+    color: #ea1c2c;
+}
+
+#heading_group h1 {
+    font-weight: 100;
+    font-size: 4rem;
+}
+
+/* we made the heading-text disspear using d-none d-lg-block
+now need to make image scale as the screen shrink,
+...
+but that is already done by the img-fluid class
+but still the adjacent heading text and image
+overlap at a certain size, hence we need to make the text 
+scale/responsive using the media query*/
+@media (max-width:1200px) {
+    #heading_group h1 {
+        font-weight: 100;
+        font-size: 3rem;
+        /*from 4 to 3 rem*/
+    }
+}
+
+/* for all h2 in last three image_text-heading:red ones */
+.blurb h2 {
+    color: #ea1c2c;
+    font-weight: 100;
+    font-size: 2.5rem;
+}
+
+.blurb p {
+    color: #f498b8;
+    font-weight: 100;
+    font-size: 1.125rem;
+    line-height: 2;
+}
+
+.top_margin {
+    margin-top: 100px;
+}
+
+/* .navbar .scrolled { space not here:wrong syntax wont work
+
+.navbar .scrolled means “an element with class scrolled inside an element with class navbar” (descendant selector).
+.navbar.scrolled (no space) means “the same element has both navbar and scrolled classes” — which matches your <nav id="mainnavbar" class="navbar ... scrolled">.
+*/
+.navbar.scrolled {
+    background-color: rgb(222, 192, 222);
+}

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- required meta tags -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,700"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap CSS -->
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
+      integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO"
+      crossorigin="anonymous"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="app.css" />
+
+    <title>MUSEUM OF CANDY</title>
+  </head>
+  <body>
+    <!-- ****************************navbar code************************************ -->
+
+    <!-- 0.initiate a navbar:py=0 coz on real page no Y-padding see by inspect   -->
+    <nav
+      id="mainnavbar"
+      class="navbar navbar-dark navbar-expand-md py-0 fixed-top"
+    >
+      <!-- 1.main title of the site as navbar brand lets say candy -->
+      <a href="#" class="navbar-brand">CANDY</a>
+      <!-- 
+        2.
+        make the HAMBURGER-MENU, set the data target from the step:
+        "data-toggle="collapse"" listens for a click event on that button and then:
+        1.Finds the element specified in data-target
+        (home,about,info from other divs, specify that divs id in target, COZ IT'S ID SO,#)
+        2.Adds/removes the .show class
+        3.Animates the height transition 
+        -->
+      <button
+        class="navbar-toggler"
+        data-toggle="collapse"
+        data-target="#navlinks"
+        aria-label="screen_reader_label"
+      >
+        <!-- makes the hamburger icon logo appear, nothing else -->
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <!-- 3.now make the nav-links(home,about,info) wrap them in div with class="navlink" 
+     and give this div's id in the data-target -->
+      <!--
+
+    a.
+    collapse is a Bootstrap utility class that makes the element collapsible 
+    (it hides or shows it with height animation).
+    b.navbar-collapse is a convenience class that applies navbar-specific 
+    layout rules to the collapsed content (makes it behave like a horizontal 
+    nav when expanded).
+    FINAL: Together class="collapse navbar-collapse" means: “this element is the 
+    collapsible part of the navbar — hide it on small screens and 
+    show it when the toggler is clicked.” 
+
+    Without class="collapse" nothing will animate, without data-toggle="collapse" 
+    the button will do nothing, and without a matching data-target and id they won’t connect.
+    -->
+
+      <div class="collapse navbar-collapse" id="navlinks">
+        <!-- 
+
+        a.
+        navbar-nav:
+        is a Bootstrap class that turns the <ul> into a 
+        flex container with the right spacing, 
+        alignment and responsive behavior for navbar links. 
+
+        b.
+        nav-item:
+        styles the individual links aq bootstrap navbar
+
+                        overall structure::
+
+                            navbar
+                            └── navbar-collapse
+                                └── navbar-nav  (flex container)
+                                        └── nav-item
+                                            └── nav-link  (styled link)
+
+        -->
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a href="" class="nav-link">HOME</a>
+          </li>
+          <li class="nav-item">
+            <a href="" class="nav-link">ABOUT</a>
+          </li>
+          <li class="nav-item">
+            <a href="" class="nav-link">TICKET</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <!-- ****************************navbar code end************************************ -->
+
+    <!-- ****************************heading and heading image************************************ -->
+    <!-- container-fluid has padding on left and right so to get rid of it:
+      px-0 -->
+    <section class="container-fluid px-0">
+      <div class="row align-items-center">
+        <!-- use "ITEMs" on row and "ITEM" on col-->
+        <div class="col-lg-6">
+          <!-- not here -->
+          <!-- for all 6 line heading made a class
+             1.text white
+             2,3.never show but show only if d=large or more
+             4.text-center
+              -->
+          <div
+            id="heading_group"
+            class="text-white d-none d-lg-block text-center mt-5"
+          >
+            <h1>MUSEUM <span>/</span>OF<span>/</span> CANDY</h1>
+            <h1>MUSEUM <span>/</span>OF<span>/</span> CANDY</h1>
+            <h1>MUSEUM <span>/</span>OF<span>/</span> CANDY</h1>
+            <h1>MUSEUM <span>/</span>OF<span>/</span> CANDY</h1>
+            <h1>MUSEUM <span>/</span>OF<span>/</span> CANDY</h1>
+            <h1>MUSEUM <span>/</span>OF<span>/</span> CANDY</h1>
+            <h1>MUSEUM <span>/</span>OF<span>/</span> CANDY</h1>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <!-- image  fluid class makes the image responsive by doing:
+             max-width:100% height=auto, hence they'll scale if screen 
+             size changes. -->
+          <img src="imgs/hand2.png" alt="donut" class="img-fluid" />
+        </div>
+      </div>
+    </section>
+    <!-- ****************************heading and heading image end************************************ -->
+
+    <!-- ****************************2nd row image_text_&_icon************************************ -->
+    <section class="container-fluid px-0 top_margin">
+      <div class="row align-items-center">
+        <!-- colm of image:when screen more >=md it come on 1st -->
+        <div class="col-md-6 order-2 order-md-1">
+          <img src="imgs/milk.png" alt="icecream" class="img-fluid" />
+        </div>
+        <!-- column of text:nested -->
+        <div class="col-md-6 text-center order-1 order-md-2">
+          <!-- nesting for the text beautification...
+Question:
+If text inside col-10 is centered, why do we still 
+need justify-content-center on the row?
+Answer:
+text-center centers the text inside the column, 
+but justify-content-center 
+centers the col-10 column itself within the row. 
+-->
+
+          <div class="row justify-content-center">
+            <div class="col-10 col-lg-8 blurb mb-5 mb-md-0">
+              <!-- text-center for horizontal center 
+                align-item-center for vertical center-->
+              <h2>MUSEUM OF CANDY</h2>
+              <!-- make icon disappear when less than large -->
+              <img
+                src="imgs/lolli_icon.png"
+                alt="lolli_icon"
+                class="d-none d-lg-inline"
+              />
+              <!-- if we see text-lines are very condensed, hence
+               use line-height css to make it look better -->
+              <p class="lead">
+                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quidem
+                illo magni accusamus totam accusantium eos doloremque, labore
+                voluptate necessitatibus ad? Earum, possimus? Sint, expedita.
+                Qui aspernatur iure consequuntur deserunt hic?
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ****************************2nd row image_text_&_icon end******************************** -->
+
+    <!-- ****************************3rd row image_text_&_icon************************************ -->
+    <section class="container-fluid px-0 top_margin">
+      <div class="row align-items-center">
+        <!-- <div class="col-md-6 order-1 order-md-2"> -->
+        <!-- this image is below from starting itself using order 2, 
+             hence  no change needed after mid, automatically stack on the image-->
+        <div class="col-md-6 order-2">
+          <img src="imgs/gumball.png" alt="icecream" class="img-fluid" />
+        </div>
+
+        <!-- <div class="col-md-6 text-center order-2 order-md-1"> -->
+        <div class="col-md-6 text-center">
+          <div class="row justify-content-center">
+            <div class="col-10 col-lg-8 blurb mb-5 mb-md-0">
+              <h2>MUSEUM OF CANDY</h2>
+              <img
+                src="imgs/lolli_icon.png"
+                alt="lolli_icon"
+                class="d-none d-lg-inline"
+              />
+              <p class="lead">
+                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quidem
+                illo magni accusamus totam accusantium eos doloremque, labore
+                voluptate necessitatibus ad? Earum, possimus? Sint, expedita.
+                Qui aspernatur iure consequuntur deserunt hic?
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ****************************3rd row image_text_&_icon end******************************** -->
+
+    <!-- ****************************4th row image_text_&_icon************************************ -->
+    <section class="container-fluid px-0 top_margin">
+      <div class="row align-items-center">
+        <div class="col-md-6 order-2 order-md-1">
+          <img src="imgs/sprinkles.png" alt="icecream" class="img-fluid" />
+        </div>
+
+        <div class="col-md-6 text-center order-1 order-md-2">
+          <div class="row justify-content-center">
+            <div class="col-10 col-lg-8 blurb mb-5 mb-md-0">
+              <h2>MUSEUM OF CANDY</h2>
+              <img
+                src="imgs/lolli_icon.png"
+                alt="lolli_icon"
+                class="d-none d-lg-inline"
+              />
+              <p class="lead">
+                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quidem
+                illo magni accusamus totam accusantium eos doloremque, labore
+                voluptate necessitatibus ad? Earum, possimus? Sint, expedita.
+                Qui aspernatur iure consequuntur deserunt hic?
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ****************************4th row image_text_&_icon end******************************** -->
+
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script
+      src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+      integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"
+      integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
+      integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
+      crossorigin="anonymous"
+    ></script>
+    <!-- This script adds the class "scrolled" to the navbar when the page 
+     scroll exceeds the navbar height. -->
+    <script>
+      $(document).scroll(function () {
+        var $nav = $("#mainnavbar");
+        $nav.toggleClass("scrolled", $(this).scrollTop() > $nav.height());
+      });
+    </script>
+  </body>
+</html>
